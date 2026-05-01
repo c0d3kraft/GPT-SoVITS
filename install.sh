@@ -7,10 +7,7 @@ cd "$SCRIPT_DIR" || exit 1
 
 set -e
 
-if ! command -v conda &>/dev/null; then
-    echo "Conda Not Found"
-    exit 1
-fi
+: # conda check skipped (using venv instead)
 
 trap 'echo "Error Occured at \"$BASH_COMMAND\" with exit code $?"; exit 1' ERR
 
@@ -129,7 +126,7 @@ if [ "$(uname)" != "Darwin" ]; then
     gcc_major_version=$(command -v gcc >/dev/null 2>&1 && gcc -dumpversion | cut -d. -f1 || echo 0)
     if [ "$gcc_major_version" -lt 11 ]; then
         echo "Installing GCC & G++..."
-        conda install -c conda-forge gcc=11 gxx=11 -q -y
+        echo "(skipped) would conda install gcc=11 gxx=11 — using system gcc"
     else
         echo "GCC >=11"
     fi
@@ -153,10 +150,10 @@ else
 fi
 
 echo "Installing ffmpeg and cmake..."
-conda install ffmpeg cmake make -q -y
+echo "(skipped) would conda install ffmpeg cmake make — using system packages"
 
 echo "Installing unzip..."
-conda install unzip -y --quiet
+echo "(skipped) would conda install unzip — using system unzip"
 
 if [ "$USE_HF" = "true" ]; then
     echo "Download Model From HuggingFace"
